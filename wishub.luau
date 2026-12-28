@@ -2,7 +2,9 @@
 -- Fetches wishub.enc, decrypts it (ChaCha20, "WSU1" header: magic + 12-byte nonce),
 -- and runs the payload through loadstring. No plaintext source is shipped.
 
-local PAYLOAD_URL = "https://raw.githubusercontent.com/whiskyyyyys/wishubs/main/wishub.enc"
+local REPO = "whiskyyyyys/wishubs"
+local PAYLOAD_URL = "https://raw.githubusercontent.com/" .. REPO .. "/main/wishub.enc"
+local COMMIT_API = "https://api.github.com/repos/" .. REPO .. "/commits/main"
 local KEY_HEX = "847cccdaef1b748b10e5594b792707b392a7eefacbc8748d439fb21008cb90ca"
 local MAGIC = "WSU1"
 local HEADER = 16 -- 4 magic + 12 nonce
@@ -91,10 +93,39 @@ end
 
 --@execute
 local httpGet = game.HttpGet or game.HttpGetAsync
-local okFetch, blobStr = pcall(httpGet, game, PAYLOAD_URL .. "?t=" .. tostring(os.time()))
-if not okFetch then
-	error("wishub: download failed: " .. tostring(blobStr), 0)
+local function fetchString(url)
+	local ok, body = pcall(httpGet, game, url)
+	if ok and type(body) == "string" and #body > 0 then
+		return body
+	end
+	return nil
 end
+
+-- Resolve the current main SHA first: raw.githubusercontent's branch path is
+-- CDN-cached for a few minutes after a push, the commit-pinned path is not.
+local url = PAYLOAD_URL .. "?t=" .. tostring(os.time())
+local okCommit, commitBody = pcall(function()
+	return game:GetService("HttpService"):JSONDecode(fetchString(COMMIT_API .. "?t=" .. tostring(os.time())) or "{}")
+end)
+if okCommit and type(commitBody) == "table" and type(commitBody.sha) == "string" and #commitBody.sha == 40 then
+	local pinned = fetchString(
+		"https://raw.githubusercontent.com/" .. REPO .. "/" .. commitBody.sha .. "/wishub.enc"
+	)
+	if pinned and #pinned >= HEADER then
+		url = nil
+		local blob = pinned
+		local source = decrypt(buffer.fromstring(blob))
+		local compile = loadstring or load
+		local chunk, compileErr = compile(source, "=wishub")
+		if not chunk then
+			error("wishub: bad payload: " .. tostring(compileErr), 0)
+		end
+		chunk()
+		return
+	end
+end
+
+local blobStr = fetchString(url)
 if type(blobStr) ~= "string" or #blobStr < HEADER then
 	error("wishub: empty payload response", 0)
 end
