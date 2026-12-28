@@ -20,7 +20,6 @@ Atau ambil `wishub.luau` dari repo, tempel di executor, Run. Loader download `wi
 | `wishub.enc` | Payload wishub terenkripsi (5.18 MB) |
 | `tools/encrypt.py` | Encryptor untuk build ulang payload (Python 3, tanpa dependensi) |
 | `assets/` | Icon dan mark wishub |
-| `extras/` | Script pendukung: FakeVR client + server relay |
 
 ## Format enkripsi
 
