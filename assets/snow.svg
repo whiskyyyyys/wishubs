@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="90" viewBox="0 0 1200 90" role="img" aria-label="snow divider">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3f6cff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#8fb0ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#3f6cff" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .sf { fill: #cdd9ff; animation: drift linear infinite; }
+      @keyframes drift {
+        0%   { transform: translate(0px, -20px); opacity: 0; }
+        10%  { opacity: var(--o, .7); }
+        90%  { opacity: var(--o, .7); }
+        100% { transform: translate(var(--x, 20px), 100px); opacity: 0; }
+      }
+      .dash { animation: sweep 5s ease-in-out infinite; }
+      @keyframes sweep {
+        0%, 100% { opacity: .35; transform: scaleX(.86); }
+        50% { opacity: 1; transform: scaleX(1); }
+      }
+    </style>
+  </defs>
+  <g transform="translate(600 45)"><g class="dash">
+    <rect x="-460" y="-1" width="920" height="2" rx="1" fill="url(#fade)"/>
+    <circle cx="0" cy="0" r="3" fill="#cfe0ff"/>
+  </g></g>
+  <g>
+    <circle class="sf" cx="70"  cy="0" r="2.2" style="--o:.7;--x:18px;animation-duration:7s;animation-delay:-1s"/>
+    <circle class="sf" cx="165" cy="0" r="1.5" style="--o:.5;--x:-14px;animation-duration:9s;animation-delay:-4s"/>
+    <circle class="sf" cx="258" cy="0" r="2.4" style="--o:.8;--x:16px;animation-duration:6.5s;animation-delay:-2.5s"/>
+    <circle class="sf" cx="352" cy="0" r="1.7" style="--o:.55;--x:-18px;animation-duration:8.5s;animation-delay:-6s"/>
+    <circle class="sf" cx="448" cy="0" r="2.0" style="--o:.7;--x:12px;animation-duration:7.5s;animation-delay:-3s"/>
+    <circle class="sf" cx="552" cy="0" r="1.4" style="--o:.5;--x:-12px;animation-duration:9.5s;animation-delay:-5s"/>
+    <circle class="sf" cx="648" cy="0" r="2.3" style="--o:.75;--x:20px;animation-duration:7s;animation-delay:-1.8s"/>
+    <circle class="sf" cx="742" cy="0" r="1.6" style="--o:.55;--x:-16px;animation-duration:8.8s;animation-delay:-4.4s"/>
+    <circle class="sf" cx="838" cy="0" r="2.1" style="--o:.7;--x:14px;animation-duration:7.2s;animation-delay:-2.2s"/>
+    <circle class="sf" cx="934" cy="0" r="1.5" style="--o:.5;--x:-18px;animation-duration:9.2s;animation-delay:-6.8s"/>
+    <circle class="sf" cx="1028" cy="0" r="2.5" style="--o:.8;--x:18px;animation-duration:6.8s;animation-delay:-3.6s"/>
+    <circle class="sf" cx="1132" cy="0" r="1.8" style="--o:.6;--x:-14px;animation-duration:8.2s;animation-delay:-1.2s"/>
+  </g>
+</svg>
