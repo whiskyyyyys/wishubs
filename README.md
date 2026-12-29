@@ -65,7 +65,7 @@ Semua bisa di-theme. Setting, bind, dan layout tersimpan antar sesi.
 <tr>
 <td valign="top">
 <h3>Plus</h3>
-<p>Command khusus yang bekerja ke sesama pengguna wishub.</p>
+<p>Command khusus yang bekerja ke sesama pengguna WISHUB.</p>
 </td>
 <td valign="top">
 <h3>Plugins</h3>
@@ -80,6 +80,16 @@ Semua bisa di-theme. Setting, bind, dan layout tersimpan antar sesi.
 <td valign="top">
 <h3>Guard</h3>
 <p>Notifikasi eksekusi real-time untuk owner: profil, avatar, dan link place.</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<h3>Discord webhook</h3>
+<p>Log chat dan join/leave server ke webhook Discord lewat <b>Settings → Chat &amp; Identity → Logging</b>.</p>
+</td>
+<td valign="top">
+<h3>Branding WISHUB</h3>
+<p>Mark WISHUB sendiri — tanpa logo atau loader Novoline, nama tampil kapital di seluruh UI.</p>
 </td>
 </tr>
 </table>
@@ -152,11 +162,23 @@ Semua bisa di-theme. Setting, bind, dan layout tersimpan antar sesi.
 </details>
 
 <details open>
+<summary><b>Logging &amp; identitas</b></summary>
+<br>
+
+- Webhook Discord untuk chat: toggle <b>Log chat messages</b> + isi <b>Chat webhook</b>.
+- Webhook Discord untuk join/leave: toggle <b>Log player join/leave</b> + isi <b>Join webhook</b>.
+- Tersimpan di `wishub/settings.json` dan dikirim lewat `request` / `http_request` executor.
+- Anti-spam chat, notifikasi spam, dan spatial shield.
+- Nametag dan overhead rebrand ke **WISHUB**.
+
+</details>
+
+<details open>
 <summary><b>Edisi salju</b></summary>
 <br>
 
-- Palet navy wishub dengan aksen biru es.
-- Mark dan icon wishub di seluruh interface.
+- Palet navy WISHUB dengan aksen biru es.
+- Mark dan icon WISHUB di seluruh interface, fallback glyph `W` tanpa asset Novoline.
 - Efek salju halus di UI.
 - Semua fitur premium terbuka.
 
@@ -310,6 +332,7 @@ python tools/encrypt.py --selftest
 | UI tidak muncul / error `buffer` atau `table.clone` | Fungsi executor tidak lengkap | Update executor, atau pakai yang menyediakan `buffer`, `bit32`, `table.clone` |
 | Masih jalan payload lama setelah push | Cache raw CDN di path `main` | Tunggu 1–2 menit; loader normalnya sudah resolve lewat SHA commit terbaru |
 | Loader lambat / gagal ambil SHA | Rate limit API GitHub (60 req/jam tanpa auth) | Loader otomatis fallback ke `main/wishub.enc?t=...` |
+| Menu webhook Discord tidak muncul | Masih memuat build lama sebelum perbaikan Settings deck | Tunggu 1–2 menit atau eksekusi ulang; buka **Settings → Chat & Identity → Logging** |
 
 <img src="assets/divider.svg" alt="" width="100%">
 
@@ -319,7 +342,7 @@ python tools/encrypt.py --selftest
 
 <br><br>
 
-**wishub** — visual suite · snow edition
+**WISHUB** — visual suite · snow edition
 
 <sub>Sidebar hub · command bar · music player · Dynamic Island · floating panels · home widgets</sub>
 
