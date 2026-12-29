@@ -333,6 +333,7 @@ python tools/encrypt.py --selftest
 | Masih jalan payload lama setelah push | Cache raw CDN di path `main` | Tunggu 1–2 menit; loader normalnya sudah resolve lewat SHA commit terbaru |
 | Loader lambat / gagal ambil SHA | Rate limit API GitHub (60 req/jam tanpa auth) | Loader otomatis fallback ke `main/wishub.enc?t=...` |
 | Menu webhook Discord tidak muncul | Masih memuat build lama sebelum perbaikan Settings deck | Tunggu 1–2 menit atau eksekusi ulang; buka **Settings → Chat & Identity → Logging** |
+| Kamera terasa kaku / patah-patah setelah execute | Build lama menambah hook metatable `game` (`__newindex`/`__namecall`) + sweep `workspace:GetDescendants()` tiap 0,2 detik dari blok rebrand | Sudah dihapus di payload terbaru — sweep dibatasi ke karakter pemain tiap 1 detik; eksekusi ulang `wishub.luau` |
 
 <img src="assets/divider.svg" alt="" width="100%">
 
