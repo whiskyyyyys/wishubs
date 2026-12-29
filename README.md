@@ -89,7 +89,7 @@ Semua bisa di-theme. Setting, bind, dan layout tersimpan antar sesi.
 </td>
 <td valign="top">
 <h3>Branding WISHUB</h3>
-<p>Mark WISHUB sendiri — tanpa logo atau loader Novoline, nama tampil kapital di seluruh UI.</p>
+<p>Mark WISHUB sendiri — ikon W bertema Santa Hat, nama tampil kapital di seluruh UI.</p>
 </td>
 </tr>
 </table>
@@ -178,7 +178,7 @@ Semua bisa di-theme. Setting, bind, dan layout tersimpan antar sesi.
 <br>
 
 - Palet navy WISHUB dengan aksen biru es.
-- Mark dan icon WISHUB di seluruh interface, fallback glyph `W` tanpa asset Novoline.
+- Mark dan icon WISHUB (Santa Hat W) di seluruh interface, fallback glyph `W`.
 - Efek salju halus di UI.
 - Semua fitur premium terbuka.
 
@@ -254,8 +254,9 @@ flowchart LR
 | `assets/divider.svg` | Divider animasi |
 | `assets/terminal.svg` | Simulasi eksekusi di executor |
 | `assets/snow.svg` | Divider salju animasi |
-| `assets/wishub-icon*.png` | Icon wishub |
-| `assets/wishub-mark-white*.png` | Mark wishub versi putih |
+| `assets/wishub-icon*.png` | Icon WISHUB (Santa Hat W, 512 & 128) |
+| `assets/wishub-logo-animated.svg` | Logo animasi — salju turun, topi bob, sparkle |
+| `assets/wishub-icon-decal-512.png` / `-1024.png` | PNG opaque siap upload decal Roblox |
 | `.gitignore` | Menahan source plaintext `wishub_clean.luau` tetap di luar repo |
 
 ---
@@ -333,13 +334,13 @@ python tools/encrypt.py --selftest
 | Masih jalan payload lama setelah push | Cache raw CDN di path `main` | Tunggu 1–2 menit; loader normalnya sudah resolve lewat SHA commit terbaru |
 | Loader lambat / gagal ambil SHA | Rate limit API GitHub (60 req/jam tanpa auth) | Loader otomatis fallback ke `main/wishub.enc?t=...` |
 | Menu webhook Discord tidak muncul | Masih memuat build lama sebelum perbaikan Settings deck | Tunggu 1–2 menit atau eksekusi ulang; buka **Settings → Chat & Identity → Logging** |
-| Kamera terasa kaku / patah-patah setelah execute | Build lama menambah hook metatable `game` (`__newindex`/`__namecall`) + sweep `workspace:GetDescendants()` tiap 0,2 detik dari blok rebrand | Sudah dihapus di payload terbaru — sweep dibatasi ke karakter pemain tiap 1 detik; eksekusi ulang `wishub.luau` |
+| Kamera terasa kaku / patah-patah setelah execute | Build lama menambah hook metatable `game` (`__newindex`/`__namecall`) + sweep `workspace:GetDescendants()` tiap 0,2 detik dari blok ganti teks | Sudah dihapus di payload terbaru — sweep dibatasi ke karakter pemain tiap 1 detik; eksekusi ulang `wishub.luau` |
 
 <img src="assets/divider.svg" alt="" width="100%">
 
 <div align="center">
 
-<img src="assets/wishub-mark-white-128.png" alt="wishub" width="72">
+<img src="assets/wishub-icon-128.png" alt="WISHUB" width="72">
 
 <br><br>
 
