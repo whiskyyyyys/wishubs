@@ -178,7 +178,7 @@ Semua bisa di-theme. Setting, bind, dan layout tersimpan antar sesi.
 <br>
 
 - Palet navy WISHUB dengan aksen biru es.
-- Mark, icon, dan logo nametag di atas kepala memakai decal Roblox `rbxassetid://103767399273918`, fallback glyph `W`.
+- Mark, icon, dan logo nametag di atas kepala memakai decal Roblox `103767399273918` lewat `rbxthumb://type=Asset&id=103767399273918&w=420&h=420` (ImageLabel in-game tidak menerima ID decal mentah), fallback glyph `W`.
 - Efek salju halus di UI.
 - Semua fitur premium terbuka.
 
