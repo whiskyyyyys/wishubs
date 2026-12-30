@@ -178,7 +178,7 @@ Semua bisa di-theme. Setting, bind, dan layout tersimpan antar sesi.
 <br>
 
 - Palet navy WISHUB dengan aksen biru es.
-- Mark dan icon WISHUB (Santa Hat W) di seluruh interface, fallback glyph `W`.
+- Mark dan icon WISHUB (Santa Hat W) di seluruh interface via decal Roblox `rbxassetid://103767399273918`, fallback glyph `W`.
 - Efek salju halus di UI.
 - Semua fitur premium terbuka.
 
