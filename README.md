@@ -169,7 +169,7 @@ Semua bisa di-theme. Setting, bind, dan layout tersimpan antar sesi.
 - Webhook Discord untuk join/leave: toggle <b>Log player join/leave</b> + isi <b>Join webhook</b>.
 - Tersimpan di `wishub/settings.json` dan dikirim lewat `request` / `http_request` executor.
 - Anti-spam chat, notifikasi spam, dan spatial shield.
-- Nametag dan overhead rebrand ke **WISHUB**.
+- Nametag dan overhead diubah ke **WISHUB**, termasuk icon decal di atas kepala.
 
 </details>
 
@@ -178,7 +178,7 @@ Semua bisa di-theme. Setting, bind, dan layout tersimpan antar sesi.
 <br>
 
 - Palet navy WISHUB dengan aksen biru es.
-- Mark dan icon WISHUB (Santa Hat W) di seluruh interface via decal Roblox `rbxassetid://103767399273918`, fallback glyph `W`.
+- Mark, icon, dan logo nametag di atas kepala memakai decal Roblox `rbxassetid://103767399273918`, fallback glyph `W`.
 - Efek salju halus di UI.
 - Semua fitur premium terbuka.
 
